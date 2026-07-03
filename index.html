@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sistema de Pagamento</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header>
+    <h1>Sistema de Pagamento</h1>
+    <nav>
+      <a href="#pagamentos">Pagamentos</a>
+      <a href="#relatorio">Relatório</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- SEÇÃO: Novo Pagamento -->
+    <section id="pagamentos">
+      <h2>Novo Pagamento</h2>
+      <form id="formPagamento">
+        <label>Descrição
+          <input type="text" id="descricao" placeholder="Ex: Fatura de energia" required />
+        </label>
+        <label>Valor (R$)
+          <input type="number" id="valor" min="0.01" step="0.01" placeholder="0,00" required />
+        </label>
+        <label>Método
+          <select id="metodo">
+            <option value="pix">Pix</option>
+            <option value="cartao">Cartão de Crédito</option>
+            <option value="boleto">Boleto</option>
+          </select>
+        </label>
+        <button type="submit">Registrar Pagamento</button>
+      </form>
+    </section>
+
+    <!-- SEÇÃO: Histórico -->
+    <section id="relatorio">
+      <h2>Histórico de Pagamentos</h2>
+      <table id="tabelaPagamentos">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Descrição</th>
+            <th>Valor</th>
+            <th>Método</th>
+            <th>Status</th>
+            <th>Data</th>
+          </tr>
+        </thead>
+        <tbody id="corpoPagamentos">
+          <!-- linhas geradas via JS -->
+        </tbody>
+      </table>
+      <p id="totalLabel">Total: <strong id="totalValor">R$ 0,00</strong></p>
+    </section>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
